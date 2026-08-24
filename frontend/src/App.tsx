@@ -1,31 +1,29 @@
-import React, { useEffect, useState } from 'react';
-import axios from 'axios';
-import { Item } from './types';
+import React from 'react';
 import logo from './logo.svg';
-import './App.css';
+import './App';
+import useFetchItems from './component/ProjectGetter';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 function App() {
-  const [items, setItems] = useState<Item[]>([]);
-  
-  useEffect(() => {
-    axios.get('http://localhost:8000/api/items')
-      .then(response => {
-        setItems(response.data);
-      })
-      .catch(error => {
-        console.error('Error fetching items:', error);
-      });
-  }, []);
+  const { items, loading, error } = useFetchItems();
 
   return (
-    <div className="App">
-      <h1>Django + React Items</h1>
-      <ul>
-        {items.map(item => (
-          <li key={item.id}>{item.name}</li>
-        ))}
-      </ul>
-    </div>
+    <Router>
+      <div className="App">
+        <header className="App-header">
+          <img src={logo} className="App-logo" alt="logo" />
+          {loading && <p>Loading...</p>}
+          {error && <p>{error}</p>}
+          {!loading && !error && (
+            <ul>
+              {items.map((item) => (
+                <li key={item.id}>{item.name}</li>
+              ))}
+            </ul>
+          )}
+        </header>
+      </div>
+    </Router>
   );
 }
 

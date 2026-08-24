@@ -1,5 +1,5 @@
-export interface Item {
-    id: number;
-    name: string;
-    created_at: string;
+export interface Items {
+  id: number;
+  name: string;
+  createdAt: string;
 }
