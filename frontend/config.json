@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+  },
+  "include": [
+    "src",
+    "src/global.d.ts" 
+  ],
+  "apiBaseUrl": "http://localhost:8000/api"
+}
