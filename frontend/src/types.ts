@@ -3,3 +3,9 @@ export interface Items {
   name: string;
   createdAt: string;
 }
+
+export interface Result {
+  correct_char: number;
+  total: number;
+  incorrect_list: string[];
+}

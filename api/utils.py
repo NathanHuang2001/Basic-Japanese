@@ -1,0 +1,113 @@
+from typing import List
+
+hiragana_hashmap = {
+    "あ": "a", "い": "i", "う": "u", "え": "e", "お": "o",
+    "か": "ka", "き": "ki", "く": "ku", "け": "ke", "こ": "ko",
+    "さ": "sa", "し": "shi", "す": "su", "せ": "se", "そ": "so",
+    "た": "ta", "ち": "chi", "つ": "tsu", "て": "te", "と": "to",
+    "な": "na", "に": "ni", "ぬ": "nu", "ね": "ne", "の": "no",
+    "は": "ha", "ひ": "hi", "ふ": "fu", "へ": "he", "ほ": "ho",
+    "ま": "ma", "み": "mi", "む": "mu", "め": "me", "も": "mo",
+    "や": "ya", "ゆ": "yu", "よ": "yo",
+    "ら": "ra", "り": "ri", "る": "ru", "れ": "re", "ろ": "ro",
+    "わ": "wa", "を": "wo", "ん": "n",
+    "が": "ga", "ぎ": "gi", "ぐ": "gu", "げ": "ge", "ご": "go",
+    "ざ": "za", "じ": "ji", "ず": "zu", "ぜ": "ze", "ぞ": "zo",
+    "だ": "da", "ぢ": "ji", "づ": "zu", "で": "de", "ど": "do",
+    "ば": "ba", "び": "bi", "ぶ": "bu", "べ": "be", "ぼ": "bo",
+    "ぱ": "pa", "ぴ": "pi", "ぷ": "pu", "ぺ": "pe", "ぽ": "po",
+    "きゃ": "kya", "きゅ": "kyu", "きょ": "kyo",
+    "しゃ": "sha", "しゅ": "shu", "しょ": "sho",
+    "ちゃ": "cha", "ちゅ": "chu", "ちょ": "cho",
+    "にゃ": "nya", "にゅ": "nyu", "にょ": "nyo",
+    "ひゃ": "hya", "ひゅ": "hyu", "ひょ": "hyo",
+    "みゃ": "mya", "みゅ": "myu", "みょ": "myo",
+    "りゃ": "rya", "りゅ": "ryu", "りょ": "ryo",
+    "ぎゃ": "gya", "ぎゅ": "gyu", "ぎょ": "gyo",
+    "じゃ": "ja", "じゅ": "ju", "じょ": "jo",
+    "びゃ": "bya", "びゅ": "byu", "びょ": "byo",
+    "ぴゃ": "pya", "ぴゅ": "pyu", "ぴょ": "pyo"
+}
+
+katakana_hashmap = {
+    "ア": "a", "イ": "i", "ウ": "u", "エ": "e", "オ": "o",
+    "カ": "ka", "キ": "ki", "ク": "ku", "ケ": "ke", "コ": "ko",
+    "サ": "sa", "シ": "shi", "ス": "su", "セ": "se", "ソ": "so",
+    "タ": "ta", "チ": "chi", "ツ": "tsu", "テ": "te", "ト": "to",
+    "ナ": "na", "ニ": "ni", "ヌ": "nu", "ネ": "ne", "ノ": "no",
+    "ハ": "ha", "ヒ": "hi", "フ": "fu", "ヘ": "he", "ホ": "ho",
+    "マ": "ma", "ミ": "mi", "ム": "mu", "メ": "me", "モ": "mo",
+    "ヤ": "ya", "ユ": "yu", "ヨ": "yo",
+    "ラ": "ra", "リ": "ri", "ル": "ru", "レ": "re", "ロ": "ro",
+    "ワ": "wa", "ヲ": "wo", "ン": "n",
+    "ガ": "ga", "ギ": "gi", "グ": "gu", "ゲ": "ge", "ゴ": "go",
+    "ザ": "za", "ジ": "ji", "ズ": "zu", "ゼ": "ze", "ゾ": "zo",
+    "ダ": "da", "ヂ": "ji", "ヅ": "zu", "デ": "de", "ド": "do",
+    "バ": "ba", "ビ": "bi", "ブ": "bu", "ベ": "be", "ボ": "bo",
+    "パ": "pa", "ピ": "pi", "プ": "pu", "ペ": "pe", "ポ": "po",
+    "キャ": "kya", "キュ": "kyu", "キョ": "kyo",
+    "シャ": "sha", "シュ": "shu", "ショ": "sho",
+    "チャ": "cha", "チュ": "chu", "チョ": "cho",
+    "ニャ": "nya", "ニュ": "nyu", "ニョ": "nyo",
+    "ヒャ": "hya", "ヒュ": "hyu", "ヒョ": "hyo",
+    "ミャ": "mya", "ミュ": "myu", "ミョ": "myo",
+    "リャ": "rya", "リュ": "ryu", "リョ": "ryo",
+    "ギャ": "gya", "ギュ": "gyu", "ギョ": "gyo",
+    "ジャ": "ja", "ジュ": "ju", "ジョ": "jo",
+    "ビャ": "bya", "ビュ": "byu", "ビョ": "byo",
+    "ピャ": "pya", "ピュ": "pyu", "ピョ": "pyo"
+}
+
+def hiragana_romanji_check(input_char: List[str], answer_char: List[str]):
+    correct_answer = 0
+    incorrect_list = []
+
+    for char in input_char:
+        if hiragana_hashmap.get(char) == answer_char[input_char.index(char)]:
+            correct_answer += 1
+        else:
+            incorrect_list.append(char)
+
+    return [correct_answer, len(input_char), incorrect_list]
+
+def katakana_romanji_check(input_char: List[str], answer_char: List[str]):
+    correct_answer = 0
+    incorrect_list = []
+
+    for char in input_char:
+        if katakana_hashmap.get(char) == answer_char[input_char.index(char)]:
+            correct_answer += 1
+        else:
+            incorrect_list.append(char)
+
+    return [correct_answer, len(input_char), incorrect_list]
+
+"""
+def check_romanji(request):
+    if request.method == 'POST':
+        input_char = request.POST.get('input_char')
+        answer_char = request.POST.get('answer_char')
+        script_type = request.POST.get('script_type')  # 'hiragana' or 'katakana'
+
+        if script_type == 'hiragana':
+            is_correct = hiragana_romanji_check(input_char, answer_char)
+        elif script_type == 'katakana':
+            is_correct = katakana_romanji_check(input_char, answer_char)
+        else:
+            return JsonResponse({'error': 'Invalid script type'}, status=400)
+
+        return JsonResponse({'is_correct': is_correct[0], 'total': is_correct[1], 'incorrect_list': is_correct[2]})
+    else:
+        return JsonResponse({'error': 'Invalid request method'}, status=405)
+
+"""
+
+if __name__ == "__main__":
+    test_char = ["あ", "い", "う", "え", "お"]
+    test_answer1 = ["a", "i", "u", "e", "o"]
+    test_answer2 = ["a", "i", "e", "o", "a"]
+    result1 = hiragana_romanji_check(test_char, test_answer1)
+    result2 = hiragana_romanji_check(test_char, test_answer2)
+
+    print(f"Test 1: {result1[0]} correct out of {result1[1]}. The Incorrect characters are: {result1[2]}")
+    print(f"Test 2: {result2[0]} correct out of {result2[1]}. The Incorrect characters are: {result2[2]}") 

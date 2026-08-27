@@ -1,17 +1,20 @@
 import React from 'react';
 import logo from './logo.svg';
+import Quiz from './pages/Quiz';
 import './App';
+import axios from 'axios';
 import useFetchItems from './component/ProjectGetter';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 function App() {
   const { items, loading, error } = useFetchItems();
 
+
   return (
     <Router>
       <div className="App">
         <header className="App-header">
-          <img src={logo} className="App-logo" alt="logo" />
+          <h1>Django + React Item List</h1>
           {loading && <p>Loading...</p>}
           {error && <p>{error}</p>}
           {!loading && !error && (
@@ -21,6 +24,9 @@ function App() {
               ))}
             </ul>
           )}
+          <Routes>
+            <Route path="/quiz" element={<Quiz />} />
+          </Routes>
         </header>
       </div>
     </Router>
