@@ -4,6 +4,7 @@ from .models import Item
 from .serializers import ItemSerializer
 from django.http import JsonResponse
 from .utils import hiragana_romanji_check, katakana_romanji_check
+import json
 
 # Create your views here.
 class ItemViewSet(viewsets.ModelViewSet):
@@ -11,11 +12,11 @@ class ItemViewSet(viewsets.ModelViewSet):
     serializer_class = ItemSerializer
 
 class RomanjiCheckViewSet(viewsets.ViewSet):
-    @action(methods=['post'], detail=False)
+    @action(methods=['post', 'get'], detail=False)
     def run(self, request):
         if request.method == 'POST':
-            input_char = request.POST.get('input_char')
-            answer_char = request.POST.get('answer_char')
+            input_char = json.loads(request.POST['input_char'])
+            answer_char = json.loads(request.POST['answer_char'])
             script_type = request.POST.get('script_type')  # 'hiragana' or 'katakana'
 
             if script_type == 'hiragana':

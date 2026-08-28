@@ -8,16 +8,21 @@ function Quiz() {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
+  const formData = new FormData();
+  formData.append('input_char', JSON.stringify(['あ', 'い', 'う', 'え', 'お']));
+  formData.append('answer_char', JSON.stringify(['a', 'i', 'e', 'o', 'a']));
+  formData.append('script_type', 'hiragana');
+
+  //input_char: ["あ", "い", "う", "え", "お"],
+  //answer_char: ["a", "i", "e", "o", "a"],
+  //script_type: "hiragana"
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError("");
     try {
-        const response = await axios.post<Result[]>('http://localhost:8000/api/check_romanji/', {
-            input_char: ["あ", "い", "う", "え", "お"],
-            answer_char: ["a", "i", "e", "o", "a"],
-            script_type: "hiragana"
-        });
+        const response = await axios.post('http://localhost:8000/api/check_romanji/run/', formData);
         setData(response.data);
         console.log(data);
     } catch (err) {
