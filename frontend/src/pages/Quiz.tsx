@@ -2,42 +2,27 @@ import React from 'react';
 import { useState } from 'react';
 import axios from 'axios';
 import { Result } from '../types';
+import { Container, Row, Col } from 'react-bootstrap';
+import './Quiz';
+import { useFetchChar, useFetchRomanjiCheck } from '../component/ProjectGetter';
 
 function Quiz() {
-  const [data, setData] = useState<Result[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
+    const {data, setData, loading, error, handleSubmit} = useFetchRomanjiCheck();
+    const { charList } = useFetchChar(5, 'hiragana');
 
-  const formData = new FormData();
-  formData.append('input_char', JSON.stringify(['あ', 'い', 'う', 'え', 'お']));
-  formData.append('answer_char', JSON.stringify(['a', 'i', 'e', 'o', 'a']));
-  formData.append('script_type', 'hiragana');
-
-  //input_char: ["あ", "い", "う", "え", "お"],
-  //answer_char: ["a", "i", "e", "o", "a"],
-  //script_type: "hiragana"
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setError("");
-    try {
-        const response = await axios.post('http://localhost:8000/api/check_romanji/run/', formData);
-        setData(response.data);
-        console.log(data);
-    } catch (err) {
-        setError('Error fetching items');
-    } finally {
-        setLoading(false);
-    }
-}
-
-
-  return (
+    return (
     <div>
         <button onClick={handleSubmit}>
             Submit
         </button>
+        <Container className="quizCardArea">
+            <Row className='my-custom-row g-4' id='QuestionCards'>
+                {charList.map((characters, index) => (
+                <Col key={characters}>{characters}
+                </Col>
+              ))}
+            </Row>
+        </Container>
         {data && <pre>{JSON.stringify(data, null, 2)}</pre>}
     </div>
   );

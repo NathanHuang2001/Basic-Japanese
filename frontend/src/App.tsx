@@ -3,8 +3,9 @@ import logo from './logo.svg';
 import Quiz from './pages/Quiz';
 import './App';
 import axios from 'axios';
-import useFetchItems from './component/ProjectGetter';
+import { useFetchItems } from './component/ProjectGetter';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() {
   const { items, loading, error } = useFetchItems();

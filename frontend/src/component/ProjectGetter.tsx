@@ -2,7 +2,8 @@ import {useState, useEffect} from 'react';
 import {Items, Result} from '../types';
 import axios from 'axios';
 
-export default function useFetchItems() {
+// Test here, use for fetching Item model from django
+export function useFetchItems() {
   const [items, setItems] = useState<Items[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -25,43 +26,56 @@ export default function useFetchItems() {
     return { items, loading, error };
 }
 
-export function useFetchRomanjiCheck() {
-    const [data, setData] = useState<Result[]>([]);
+// Fetch initial japanese character list
+export function useFetchChar(amount: Number, script_type: string) {
+    const [charList, setCharList] = useState([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
-
+    
+    const formData = new FormData();
+    formData.append('amount', JSON.stringify(amount));
+    formData.append('script_type', JSON.stringify(script_type));
+    
     useEffect(() => {
-        const fetchResults = async () => {
+        const fetchCharList = async () => {
             try {
-                const response = await axios.post<Result[]>('http://localhost:8000/api/check_romanji/', {
-                input_char: ["あ", "い", "う", "え", "お"],
-                answer_char: ["a", "i", "e", "o", "a"],
-                script_type: "hiragana"
-            });
-                setData(response.data);
+                const response = await axios.post('http://localhost:8000/api/romanji/initialize/', formData);
+                setCharList(response.data.char_list);
             } catch (err) {
                 setError('Error fetching items');
             } finally {
                 setLoading(false);
             }
         };
-
-        fetchResults();
+        fetchCharList();
     }, []);
+    return {charList, loading, error};
+}
 
-    return { data, loading, error };
-    /*
-    const handleSubmit = async (e: React.SubmitEvent) => {
+// Fetch romaji check to verify japanese characters
+export function useFetchRomanjiCheck() {
+    const [data, setData] = useState<Result[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+    const formData = new FormData();
+
+    formData.append('input_char', JSON.stringify(['あ', 'い', 'う', 'え', 'お']));
+    formData.append('answer_char', JSON.stringify(['a', 'i', 'e', 'o', 'a']));
+    formData.append('script_type', 'hiragana');
+    
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        setLoading(true);
+        setError("");
+
         try {
-            const response = await axios.post('http://localhost:8000/api/check_romanji/', {
-                input_char: ["あ", "い", "う", "え", "お"],
-                answer_char: ["a", "i", "e", "o", "a"],
-                script_type: "hiragana"
-            });
-        } catch (error) {
-            console.error(error);
+            const response = await axios.post('http://localhost:8000/api/romanji/check/', formData);
+            setData(response.data);
+        } catch (err) {
+            setError('Error fetching items');
+        } finally {
+            setLoading(false);
         }
-    };
-    */
+    }
+    return {data, setData, loading, error, handleSubmit}
 }

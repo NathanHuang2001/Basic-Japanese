@@ -1,4 +1,5 @@
 from typing import List
+import random
 
 hiragana_hashmap = {
     "あ": "a", "い": "i", "う": "u", "え": "e", "お": "o",
@@ -58,6 +59,12 @@ katakana_hashmap = {
     "ピャ": "pya", "ピュ": "pyu", "ピョ": "pyo"
 }
 
+def initialize_character_list(amount: int, script_type: str):
+    if script_type == 'hiragana':
+        return random.sample(list(hiragana_hashmap.keys()), amount)
+    else:
+        return random.sample(list(katakana_hashmap.keys()), amount)
+
 def hiragana_romanji_check(input_char: List[str], answer_char: List[str]):
     correct_answer = 0
     incorrect_list = []
@@ -81,26 +88,6 @@ def katakana_romanji_check(input_char: List[str], answer_char: List[str]):
             incorrect_list.append(char)
 
     return [correct_answer, len(input_char), incorrect_list]
-
-"""
-def check_romanji(request):
-    if request.method == 'POST':
-        input_char = request.POST.get('input_char')
-        answer_char = request.POST.get('answer_char')
-        script_type = request.POST.get('script_type')  # 'hiragana' or 'katakana'
-
-        if script_type == 'hiragana':
-            is_correct = hiragana_romanji_check(input_char, answer_char)
-        elif script_type == 'katakana':
-            is_correct = katakana_romanji_check(input_char, answer_char)
-        else:
-            return JsonResponse({'error': 'Invalid script type'}, status=400)
-
-        return JsonResponse({'is_correct': is_correct[0], 'total': is_correct[1], 'incorrect_list': is_correct[2]})
-    else:
-        return JsonResponse({'error': 'Invalid request method'}, status=405)
-
-"""
 
 if __name__ == "__main__":
     test_char = ["あ", "い", "う", "え", "お"]

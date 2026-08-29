@@ -16,11 +16,11 @@ Including another URLconf
 """
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import ItemViewSet, RomanjiCheckViewSet
+from .views import ItemViewSet, RomanjiViewSet
 
 router = DefaultRouter()
 router.register(r'items', ItemViewSet, basename='item')
-router.register(r'check_romanji', RomanjiCheckViewSet, basename='check_romanji')
+router.register(r'romanji', RomanjiViewSet, basename='romanji')
 
 urlpatterns = [
     path('', include(router.urls))
