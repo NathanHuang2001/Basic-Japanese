@@ -9,6 +9,7 @@ import { useFetchChar, useFetchRomanjiCheck } from '../component/ProjectGetter';
 function Quiz() {
     const {data, setData, loading, error, handleSubmit} = useFetchRomanjiCheck();
     const { charList } = useFetchChar(5, 'hiragana');
+    const API_BASE = "http://127.0.0.1:8000";
 
     return (
     <div>
@@ -18,7 +19,8 @@ function Quiz() {
         <Container className="quizCardArea">
             <Row className='my-custom-row g-4' id='QuestionCards'>
                 {charList.map((characters, index) => (
-                <Col key={characters}>{characters}
+                <Col key={characters}>
+                <img src={`${API_BASE}/static/images/hiragana/${characters}.png`} style={{flex: 1}} alt="Logo" />
                 </Col>
               ))}
             </Row>
