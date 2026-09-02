@@ -59,33 +59,37 @@ katakana_hashmap = {
     "ピャ": "pya", "ピュ": "pyu", "ピョ": "pyo"
 }
 
+
+## Generates a character list based on the amount and script type (hiragana or katakana)
 def initialize_character_list(amount: int, script_type: str):
     if script_type == 'hiragana':
         return random.sample(list(hiragana_hashmap.keys()), amount)
     else:
         return random.sample(list(katakana_hashmap.keys()), amount)
 
+## Checks the hiragana characters against the answer characters and returns the number of correct answers, total number of characters, and a list of incorrect characters
 def hiragana_romanji_check(input_char: List[str], answer_char: List[str]):
     correct_answer = 0
     incorrect_list = []
 
     for char in input_char:
-        if hiragana_hashmap.get(char) == answer_char[input_char.index(char)]:
+        if hiragana_hashmap[answer_char[input_char.index(char)]] == char:
             correct_answer += 1
         else:
-            incorrect_list.append(char)
+            incorrect_list.append(answer_char[input_char.index(char)])
 
     return [correct_answer, len(input_char), incorrect_list]
 
+## Checks the katakana characters against the answer characters and returns the number of correct answers, total number of characters, and a list of incorrect characters
 def katakana_romanji_check(input_char: List[str], answer_char: List[str]):
     correct_answer = 0
     incorrect_list = []
 
     for char in input_char:
-        if katakana_hashmap.get(char) == answer_char[input_char.index(char)]:
+        if katakana_hashmap[answer_char[input_char.index(char)]] == char:
             correct_answer += 1
         else:
-            incorrect_list.append(char)
+            incorrect_list.append(answer_char[input_char.index(char)])
 
     return [correct_answer, len(input_char), incorrect_list]
 

@@ -53,14 +53,14 @@ export function useFetchChar(amount: Number, script_type: string) {
 }
 
 // Fetch romaji check to verify japanese characters
-export function useFetchRomanjiCheck() {
+export function useFetchRomanjiCheck(inputValues: string[], answerValues: string[]) {
     const [data, setData] = useState<Result[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const formData = new FormData();
 
-    formData.append('input_char', JSON.stringify(['あ', 'い', 'う', 'え', 'お']));
-    formData.append('answer_char', JSON.stringify(['a', 'i', 'e', 'o', 'a']));
+    formData.append('input_char', JSON.stringify(inputValues));
+    formData.append('answer_char', JSON.stringify(answerValues));
     formData.append('script_type', 'hiragana');
     
     const handleSubmit = async (e: React.FormEvent) => {
@@ -78,4 +78,17 @@ export function useFetchRomanjiCheck() {
         }
     }
     return {data, setData, loading, error, handleSubmit}
+}
+
+// Check onChange for character input and update the formData accordingly
+export function useHandleInputChange(number: number) {
+    const [inputValues, setInputValues] = useState<string[]>(new Array(number).fill(""));
+
+    const handleChange = (index: number, e: React.ChangeEvent<HTMLInputElement>) => {
+        const newValues = [...inputValues];
+        newValues[index] = e.target.value;
+        setInputValues(newValues);
+    }
+
+    return {inputValues, handleChange};
 }
