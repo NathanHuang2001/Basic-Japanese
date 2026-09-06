@@ -15,6 +15,11 @@ function Quiz() {
     charList,
   );
   const API_BASE = "http://127.0.0.1:8000";
+  const el = document.getElementById("show_result");
+  if (el) {
+    el.hidden = data.length === 0;
+  }
+  
 
   return (
     <div>
@@ -43,8 +48,12 @@ function Quiz() {
             </Col>
           ))}
         </Row>
-        {data && <pre>{JSON.stringify(data, null, 2)}</pre>}
-        <button onClick={handleSubmit}>Submit</button>
+        <label id="show_result" className="my-2">
+          {data && <pre>{JSON.stringify(data)}</pre>}
+        </label>
+        <button type="button" className="btn btn-outline-primary btn-lg" onClick={handleSubmit}>
+          Submit
+        </button>
       </Container>
     </div>
   );
