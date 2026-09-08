@@ -54,7 +54,7 @@ export function useFetchChar(amount: Number, script_type: string) {
 
 // Fetch romaji check to verify japanese characters
 export function useFetchRomanjiCheck(inputValues: string[], answerValues: string[]) {
-    const [data, setData] = useState<Result[]>([]);
+    const [data, setData] = useState<Result | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const formData = new FormData();
