@@ -1,5 +1,5 @@
 import { Container, Row, Col, Form, Stack } from "react-bootstrap";
-import "./Quiz";
+import "./manyQuiz";
 import {
   useFetchChar,
   useFetchRomanjiCheck,
@@ -7,7 +7,7 @@ import {
 } from "../component/ProjectGetter";
 import { useState } from "react";
 
-function Quiz() {
+function ManyQuiz() {
   const { charList } = useFetchChar(6, "hiragana");
   const { inputValues, handleChange } = useHandleInputChange(6);
   const { data, setData, loading, error, handleSubmit } = useFetchRomanjiCheck(
@@ -67,4 +67,4 @@ function Quiz() {
   );
 }
 
-export default Quiz;
+export default ManyQuiz;
