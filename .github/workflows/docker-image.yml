@@ -15,8 +15,17 @@ jobs:
       - name: Build and start services
         run: docker compose up -d --build
 
-      - name: Run tests
-        run: docker compose exec -T django_backend npm test
+      - name: Wait for Services
+        # Ensure database and servers are ready
+        run: sleep 10
+
+      - name: Run Django Backend Tests
+        # Executes tests inside the 'web' or 'backend' service
+        run: docker-compose exec -T django_backend python manage.py test
+
+      - name: Run React Frontend Tests
+        # Executes tests inside the 'frontend' or 'app' service
+        run: docker-compose exec -T frontend npm test
 
       - name: Cleanup
         if: always()
