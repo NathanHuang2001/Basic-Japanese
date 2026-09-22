@@ -25,7 +25,7 @@ jobs:
 
       - name: Run React Frontend Tests
         # Executes tests inside the 'frontend' or 'app' service
-        run: docker compose exec -T frontend npm test
+        run: docker compose exec -T frontend npx jest --forceExit --detectOpenHandles
 
       - name: Cleanup
         if: always()
