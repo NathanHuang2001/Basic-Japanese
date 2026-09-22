@@ -27,7 +27,7 @@ class RomanjiViewSet(viewsets.ViewSet):
             else:
                 return JsonResponse({'error': 'Invalid script type'}, status=400)
 
-            return JsonResponse({'is_correct': response[0], 'total': response[1], 'incorrect_list': response[2]})
+            return JsonResponse({'correct_char': response[0], 'total': response[1], 'incorrect_list': response[2]})
         else:
             return JsonResponse({'error': 'Invalid request method'}, status=405)
 

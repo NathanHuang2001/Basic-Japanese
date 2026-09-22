@@ -1,6 +1,7 @@
 import React from 'react';
 import logo from './logo.svg';
-import Quiz from './pages/Quiz';
+import ManyQuiz from './pages/manyQuiz';
+import SingleQuiz from './pages/singleQuiz';
 import './App';
 import axios from 'axios';
 import { useFetchItems } from './component/ProjectGetter';
@@ -26,7 +27,8 @@ function App() {
             </ul>
           )}
           <Routes>
-            <Route path="/quiz" element={<Quiz />} />
+            <Route path="/manyQuiz" element={<ManyQuiz />} />
+            <Route path="/singleQuiz" element={<SingleQuiz />} />
           </Routes>
         </header>
       </div>

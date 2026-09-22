@@ -72,11 +72,11 @@ def hiragana_romanji_check(input_char: List[str], answer_char: List[str]):
     correct_answer = 0
     incorrect_list = []
 
-    for char in input_char:
-        if hiragana_hashmap[answer_char[input_char.index(char)]] == char:
+    for index in range(len(input_char)):
+        if hiragana_hashmap[answer_char[index]] == input_char[index]:
             correct_answer += 1
         else:
-            incorrect_list.append(answer_char[input_char.index(char)])
+            incorrect_list.append(answer_char[index])
 
     return [correct_answer, len(input_char), incorrect_list]
 
@@ -85,11 +85,11 @@ def katakana_romanji_check(input_char: List[str], answer_char: List[str]):
     correct_answer = 0
     incorrect_list = []
 
-    for char in input_char:
-        if katakana_hashmap[answer_char[input_char.index(char)]] == char:
+    for index in range(len(input_char)):
+        if katakana_hashmap[answer_char[index]] == input_char[index]:
             correct_answer += 1
         else:
-            incorrect_list.append(answer_char[input_char.index(char)])
+            incorrect_list.append(answer_char[index])
 
     return [correct_answer, len(input_char), incorrect_list]
 
