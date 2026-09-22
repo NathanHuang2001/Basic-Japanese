@@ -16,7 +16,7 @@ jobs:
         run: docker compose up -d --build
 
       - name: Run tests
-        run: docker compose exec -T app npm test
+        run: docker compose exec -T django_backend npm test
 
       - name: Cleanup
         if: always()
