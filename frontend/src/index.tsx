@@ -13,11 +13,11 @@ const root = ReactDOM.createRoot(
 root.render(
   <React.StrictMode>
     <BrowserRouter>
+      <App />
       <Routes>
         <Route path="/manyQuiz" element={<ManyQuiz />} />
         <Route path="/singleQuiz" element={<SingleQuiz />} />
       </Routes>
-      <App />
     </BrowserRouter>
   </React.StrictMode>,
 );

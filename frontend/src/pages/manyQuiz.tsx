@@ -6,6 +6,7 @@ import {
   useHandleInputChange,
 } from "../component/ProjectGetter";
 import { useState } from "react";
+import 'bootstrap/dist/css/bootstrap.min.css';   
 
 function ManyQuiz() {
   const { charList } = useFetchChar(6, "hiragana");
