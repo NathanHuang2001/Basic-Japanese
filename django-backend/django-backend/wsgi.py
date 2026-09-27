@@ -1,5 +1,5 @@
 """
-WSGI config for django_backend project.
+WSGI config for django-backend project.
 
 It exposes the WSGI callable as a module-level variable named ``application``.
 
