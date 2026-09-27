@@ -3,8 +3,8 @@
     "concurrently": "^10.0.5"
   },
   "scripts": {
-    "server": "cd django_backend && python manage.py runserver",
-    "client": "cd frontend && npm start",
+    "server": "cd django-backend && python manage.py runserver",
+    "client": "cd react-frontend && npm start",
     "dev": "concurrently \"npm run server\" \"npm run client\""
   }
 }
