@@ -1,15 +1,15 @@
 services:
-  django_backend:
-    build: ./django_backend
+  django-backend:
+    build: ./django-backend
     volumes:
-      - ./django_backend:/app
+      - ./django-backend:/app
     ports: 
       - "8000:8000"
   
   frontend:
-    build: ./frontend
+    build: ./react-frontend
     ports: 
       - "3000:3000"
     depends_on:
-      - django_backend
+      - django-backend
   
