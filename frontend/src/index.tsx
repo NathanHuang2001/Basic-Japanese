@@ -4,8 +4,7 @@ import "./index";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import ManyQuiz from "./pages/manyQuiz";
-import SingleQuiz from "./pages/singleQuiz";
+import Quiz from "./pages/Quiz";
 
 const root = ReactDOM.createRoot(
   document.getElementById("root") as HTMLElement,
@@ -15,8 +14,7 @@ root.render(
     <BrowserRouter>
       <App />
       <Routes>
-        <Route path="/manyQuiz" element={<ManyQuiz />} />
-        <Route path="/singleQuiz" element={<SingleQuiz />} />
+        <Route path="/quiz" element={<Quiz />} />
       </Routes>
     </BrowserRouter>
   </React.StrictMode>,

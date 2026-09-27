@@ -2,7 +2,7 @@ import React from "react";
 import logo from "./logo.svg";
 import "./App";
 import axios from "axios";
-import { useFetchItems } from "./component/ProjectGetter";
+import { useFetchItems } from "./rest-api/ProjectGetter";
 
 function App() {
   const { items, loading, error } = useFetchItems();
