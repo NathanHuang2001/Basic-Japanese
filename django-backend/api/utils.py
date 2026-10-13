@@ -62,6 +62,12 @@ katakana_hashmap = {
 
 ## Generates a character list based on the amount and script type (hiragana or katakana)
 def initialize_character_list(amount: int, script_type: str):
+
+    if amount <= 0:
+        return []
+    elif amount > 104:
+        amount = 104  # Limit the amount to the total number of characters available
+
     if script_type == 'hiragana':
         return random.sample(list(hiragana_hashmap.keys()), amount)
     else:
@@ -72,11 +78,16 @@ def hiragana_romanji_check(input_char: List[str], answer_char: List[str]):
     correct_answer = 0
     incorrect_list = []
 
-    for index in range(len(input_char)):
-        if hiragana_hashmap[answer_char[index]] == input_char[index]:
-            correct_answer += 1
-        else:
-            incorrect_list.append(answer_char[index])
+    try:
+        for index in range(len(input_char)):
+            if hiragana_hashmap[answer_char[index]] == input_char[index]:
+                correct_answer += 1
+            else:
+                incorrect_list.append(answer_char[index])
+    except KeyError:
+        raise KeyError("Invalid character in answer_char")
+
+    return [correct_answer, len(input_char), incorrect_list]
 
     return [correct_answer, len(input_char), incorrect_list]
 
@@ -85,11 +96,16 @@ def katakana_romanji_check(input_char: List[str], answer_char: List[str]):
     correct_answer = 0
     incorrect_list = []
 
-    for index in range(len(input_char)):
-        if katakana_hashmap[answer_char[index]] == input_char[index]:
-            correct_answer += 1
-        else:
-            incorrect_list.append(answer_char[index])
+    try:
+        for index in range(len(input_char)):
+            if katakana_hashmap[answer_char[index]] == input_char[index]:
+                correct_answer += 1
+            else:
+                incorrect_list.append(answer_char[index])
+    except KeyError:
+        raise KeyError("Invalid character in answer_char")
+
+    return [correct_answer, len(input_char), incorrect_list]
 
     return [correct_answer, len(input_char), incorrect_list]
 

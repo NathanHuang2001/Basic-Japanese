@@ -16,14 +16,23 @@ class RomanjiViewSet(viewsets.ViewSet):
     @action(methods=['post', 'get'], detail=False)
     def check(self, request):
         if request.method == 'POST':
-            input_char = json.loads(request.POST['input_char'])
-            answer_char = json.loads(request.POST['answer_char'])
-            script_type = request.POST.get('script_type')  # 'hiragana' or 'katakana'
+            input_char = request.data.get('input_char')
+            answer_char = request.data.get('answer_char')
+            script_type = request.data.get('script_type')  # 'hiragana' or 'katakana'
+
+            if len(input_char) != len(answer_char):
+                return JsonResponse({'error': 'Mismatched character lengths'}, status=400)
 
             if script_type == 'hiragana':
-                response = hiragana_romanji_check(input_char, answer_char)
+                try:
+                    response = hiragana_romanji_check(input_char, answer_char)
+                except KeyError:
+                    return JsonResponse({'error': 'Invalid character in answer_char'}, status=400)
             elif script_type == 'katakana':
-                response = katakana_romanji_check(input_char, answer_char)
+                try:
+                    response = katakana_romanji_check(input_char, answer_char)
+                except KeyError:
+                    return JsonResponse({'error': 'Invalid character in answer_char'}, status=400)
             else:
                 return JsonResponse({'error': 'Invalid script type'}, status=400)
 
@@ -34,8 +43,8 @@ class RomanjiViewSet(viewsets.ViewSet):
     @action(methods=['post', 'get'], detail=False)
     def initialize(self, request):
         if request.method == 'POST':
-            amount = json.loads(request.POST['amount'])
-            script_type = json.loads(request.POST['script_type'])
+            amount = request.data.get('amount')
+            script_type = request.data.get('script_type')
 
             if script_type == 'hiragana' or script_type == 'katakana':
                 response = initialize_character_list(amount, script_type)

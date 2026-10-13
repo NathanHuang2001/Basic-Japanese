@@ -1,4 +1,4 @@
-import { Container, Row, Col, Form, Stack, Button } from "react-bootstrap";
+import { Container, Row, Col } from "react-bootstrap";
 import "./Quiz";
 import ManyCard from "../component/ManyCard";
 import SingleCard from "../component/SingleCard";
@@ -11,20 +11,19 @@ import { useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 function ManyQuiz() {
-  const { charList } = useFetchChar(6, "hiragana");
-  const { inputValues, handleChange } = useHandleInputChange(6);
-  const { data, setData, loading, error, handleSubmit } = useFetchRomanjiCheck(
+  const { charList } = useFetchChar(20, "hiragana");
+  const { inputValues, handleChange } = useHandleInputChange(20);
+  const { data, handleSubmit } = useFetchRomanjiCheck(
     inputValues,
     charList,
   );
-  const API_BASE = "http://127.0.0.1:8000";
   const result_set: Set<string> = new Set(data?.incorrect_list);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [quizSelect, setQuizSelect] = useState(1);
+  const [quizSelect, setQuizSelect] = useState(2);
 
   return (
     <div>
-      <Container className="w-80 d-flex align-items-center justify-content-center flex-column">
+      <Container className="w-80 d-flex align-items-center justify-content-center flex-column bg-white border border-dark p-4">
         <div className="btn-group btn-group-toggle" data-toggle="buttons">
           <label className="btn btn-secondary">
             <input
@@ -44,7 +43,7 @@ function ManyQuiz() {
             Many
           </label>
         </div>
-        {quizSelect === 1 ? (
+        {quizSelect === 2 ? (
           <>
             <Row className="card--List">
               {charList.map((characters: string, index: number) => (
@@ -66,7 +65,7 @@ function ManyQuiz() {
               ))}
             </Row>
           </>
-        ) : quizSelect === 2 ? (
+        ) : quizSelect === 1 ? (
           <>
             <SingleCard
               character={charList[currentIndex]}
