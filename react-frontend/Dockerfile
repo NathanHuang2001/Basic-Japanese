@@ -4,10 +4,6 @@ COPY package.json package-lock.json ./
 RUN npm install
 COPY . .
 
-ARG MY_VAR=default
-ENV MY_VAR=$MY_VAR
-
-RUN echo "MY_VAR is set to: $MY_VAR"
-RUN printenv
+RUN npx jest --showConfig=react-frontend/src/tests/jest.config.ts --config=react-frontend/babel.config.js
 
 CMD ["npm", "start"]
