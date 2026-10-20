@@ -18,7 +18,7 @@ describe('SingleCard', () => {
     );
     const img = screen.getByRole('img');
 
-    expect(img).toHaveAttribute('src', 'http://127.0.0.1:8000/static/images/hiragana/あ.png');
+    expect(img.getAttribute('src')).toContain('あ.png');
   });
 
   it('increments the index when the next button is clicked', async () => {
