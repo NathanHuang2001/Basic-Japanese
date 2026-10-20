@@ -24,6 +24,11 @@
     "typescript": "^7.0.2",
     "web-vitals": "^6.2.3"
   },
+  "overrides": {
+    "babel-preset-current-node-syntax": {
+      "@babel/core": "$@babel/core"
+    }
+  },
   "scripts": {
     "start": "next start",
     "build": "next build",
