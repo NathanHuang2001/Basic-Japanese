@@ -89,8 +89,6 @@ def hiragana_romanji_check(input_char: List[str], answer_char: List[str]):
 
     return [correct_answer, len(input_char), incorrect_list]
 
-    return [correct_answer, len(input_char), incorrect_list]
-
 ## Checks the katakana characters against the answer characters and returns the number of correct answers, total number of characters, and a list of incorrect characters
 def katakana_romanji_check(input_char: List[str], answer_char: List[str]):
     correct_answer = 0

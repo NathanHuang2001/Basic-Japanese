@@ -1,4 +1,4 @@
-import { useFetchChar } from "../rest-api/ProjectGetter";
+import { useFetchChar } from "../../lib/ProjectGetter";
 import { useMemo } from "react";
 
 const API_BASE = "http://127.0.0.1:8000";

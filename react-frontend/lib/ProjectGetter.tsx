@@ -1,5 +1,7 @@
+'use client'
+
 import {useState, useEffect} from 'react';
-import {Items, Result} from '../types';
+import {Items, Result} from '../types/types';
 import axios from 'axios';
 
 // Test here, use for fetching Item model from django
@@ -34,7 +36,7 @@ export function useFetchChar(amount: Number, script_type: string) {
     
     const formData = new FormData();
     formData.append('amount', JSON.stringify(amount));
-    formData.append('script_type', JSON.stringify(script_type));
+    formData.append('script_type', script_type);
     
     useEffect(() => {
         const fetchCharList = async () => {

@@ -47,7 +47,7 @@ class RomanjiViewSet(viewsets.ViewSet):
             script_type = request.data.get('script_type')
 
             if script_type == 'hiragana' or script_type == 'katakana':
-                response = initialize_character_list(amount, script_type)
+                response = initialize_character_list(int(amount), script_type)
             else:
                 return JsonResponse({'error': 'Invalid script type'}, status=400)
 

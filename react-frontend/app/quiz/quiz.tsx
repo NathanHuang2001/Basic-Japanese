@@ -1,16 +1,18 @@
+'use client'
+
+import { useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import "./Quiz";
-import ManyCard from "../component/ManyCard";
-import SingleCard from "../component/SingleCard";
+import "./quiz.module.css";
+import ManyCard from "@/components/features/ManyCard";
+import SingleCard from "@/components/features/SingleCard";
 import {
   useFetchChar,
   useFetchRomanjiCheck,
   useHandleInputChange,
-} from "../rest-api/ProjectGetter";
-import { useState } from "react";
-import "bootstrap/dist/css/bootstrap.min.css";
+} from "@/lib/ProjectGetter";
 
-function ManyQuiz() {
+
+export default function Quiz() {
   const { charList } = useFetchChar(20, "hiragana");
   const { inputValues, handleChange } = useHandleInputChange(20);
   const { data, handleSubmit } = useFetchRomanjiCheck(
@@ -98,5 +100,3 @@ function ManyQuiz() {
     </div>
   );
 }
-
-export default ManyQuiz;
