@@ -38,7 +38,7 @@ const features = [
 
 export default function Home() {
   return (
-    <div className="d-flex flex-column min-vh-100 bg-white text-dark">
+    <div className="d-flex flex-column flex-grow-1 bg-white">
       {/* Hero */}
       <section className="bg-dark text-white text-center py-5 border-bottom border-secondary">
         <div className="container py-4">
