@@ -12,7 +12,7 @@ const QuizCard: React.FC<{
 }> = ({ character, result, index, handleChange, inputValues }) => {
   return (
     <Stack
-      style={{ maxWidth: "230px", maxHeight: "250px" }}
+      style={{ maxWidth: "230px" }}
       className="p-0.5 my-0.5 d-flex flex-column align-items-center border"
     >
       <img
@@ -21,14 +21,18 @@ const QuizCard: React.FC<{
         height="200"
         alt="Logo"
       />
-      {result !== 0 && (
-        <span className={result === 1 ? "badge bg-danger" : "badge bg-success"}>
-          {result === 1 ? "Incorrect" : "Correct"}
-        </span>
-      )}
+      {/* Fixed-height slot so the card doesn't grow when the result badge appears */}
+      <div className="d-flex align-items-center justify-content-center" style={{ height: "24px" }}>
+        {result !== 0 && (
+          <span className={result === 1 ? "badge bg-danger" : "badge bg-success"}>
+            {result === 1 ? "Incorrect" : "Correct"}
+          </span>
+        )}
+      </div>
       <input
-        className="text-center"
+        className="form-control border-dark text-center"
         type="text"
+        autoComplete="off"
         key={index}
         value={inputValues[index]}
         onChange={(e) => {

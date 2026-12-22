@@ -60,6 +60,17 @@ katakana_hashmap = {
 }
 
 
+## Every distinct romaji reading used by hiragana and katakana
+romanji_list = [
+    "a", "i", "u", "e", "o", "ka", "ki", "ku", "ke", "ko", "sa", "shi", "su", "se", "so", "ta",
+    "chi", "tsu", "te", "to", "na", "ni", "nu", "ne", "no", "ha", "hi", "fu", "he", "ho", "ma",
+    "mi", "mu", "me", "mo", "ya", "yu", "yo", "ra", "ri", "ru", "re", "ro", "wa", "wo", "n", "ga",
+    "gi", "gu", "ge", "go", "za", "ji", "zu", "ze", "zo", "da", "de", "do", "ba", "bi", "bu", "be",
+    "bo", "pa", "pi", "pu", "pe", "po", "kya", "kyu", "kyo", "sha", "shu", "sho", "cha", "chu",
+    "cho", "nya", "nyu", "nyo", "hya", "hyu", "hyo", "mya", "myu", "myo", "rya", "ryu", "ryo",
+    "gya", "gyu", "gyo", "ja", "ju", "jo", "bya", "byu", "byo", "pya", "pyu", "pyo"
+]
+
 ## Generates a character list based on the amount and script type (hiragana or katakana)
 def initialize_character_list(amount: int, script_type: str):
 
@@ -73,6 +84,13 @@ def initialize_character_list(amount: int, script_type: str):
     else:
         return random.sample(list(katakana_hashmap.keys()), amount)
 
+## Generates the two columns of a matching game: random characters and their romaji readings in an independent random order
+def initialize_match_lists(amount: int, script_type: str):
+    characters = initialize_character_list(amount, script_type)
+    hashmap = hiragana_hashmap if script_type == 'hiragana' else katakana_hashmap
+    readings = [hashmap[character] for character in characters]
+    random.shuffle(readings)
+    return characters, readings
 ## Checks the hiragana characters against the answer characters and returns the number of correct answers, total number of characters, and a list of incorrect characters
 def hiragana_romanji_check(input_char: List[str], answer_char: List[str]):
     correct_answer = 0

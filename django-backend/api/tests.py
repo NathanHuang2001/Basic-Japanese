@@ -110,3 +110,34 @@ class RomanjiViewSetTest(TestCase):
         response = self.client.post(self.initialize_url, data, format='json')
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(len(response.json()['char_list']), 104)  # Should be limited to 104 characters
+class InitializeMatchTest(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.initialize_url = reverse('romanji-initialize')
+    def test_match_lists_pair_up(self):
+        from .utils import hiragana_hashmap
+        data = {'amount': 10, 'script_type': 'hiragana', 'component': 'match'}
+        response = self.client.post(self.initialize_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        chars = response.json()['char_list']
+        readings = response.json()['romanji_list']
+        self.assertEqual(len(chars), 10)
+        self.assertEqual(sorted(readings), sorted(hiragana_hashmap[c] for c in chars))
+    def test_match_katakana(self):
+        data = {'amount': 5, 'script_type': 'katakana', 'component': 'match'}
+        response = self.client.post(self.initialize_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.json()['romanji_list']), 5)
+    def test_without_component_has_no_romanji_list(self):
+        data = {'amount': 5, 'script_type': 'hiragana'}
+        response = self.client.post(self.initialize_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertNotIn('romanji_list', response.json())
+    def test_invalid_component(self):
+        data = {'amount': 5, 'script_type': 'hiragana', 'component': 'unknown'}
+        response = self.client.post(self.initialize_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+    def test_match_invalid_script(self):
+        data = {'amount': 5, 'script_type': 'kanji', 'component': 'match'}
+        response = self.client.post(self.initialize_url, data, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)

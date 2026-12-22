@@ -35,7 +35,7 @@ describe('SingleCard', () => {
         length={charList.length}
       />
     );
-    const nextButton = screen.getByText('Next');
+    const nextButton = screen.getByRole('button', { name: 'Next' });
     await userEvent.click(nextButton);
     expect(setCurrentIndexMock).toHaveBeenCalledWith(0);
   });
@@ -54,7 +54,7 @@ describe('SingleCard', () => {
         length={charList.length}
       />
     );
-    const nextButton = screen.getByText('Next');
+    const nextButton = screen.getByRole('button', { name: 'Next' });
     await userEvent.click(nextButton);
     expect(setCurrentIndexMock).toHaveBeenCalledWith(1);
   });

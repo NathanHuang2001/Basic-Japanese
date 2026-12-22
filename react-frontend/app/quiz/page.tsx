@@ -1,7 +1,12 @@
 // app/quiz/page.tsx  ← Server Component
 import Quiz from './quiz';
+import Background from '@/components/ui/Background';
 
-export default async function QuizPage() {
-
-  return <Quiz />;
+export default function QuizPage() {
+  return (
+    <>
+      <Background/>
+      <Quiz />
+    </>
+  );
 }

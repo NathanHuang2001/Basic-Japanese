@@ -4,7 +4,7 @@
   },
   "scripts": {
     "server": "cd django-backend && python manage.py runserver",
-    "client": "cd react-frontend && npm start",
+    "client": "cd react-frontend && npm run dev",
     "dev": "concurrently \"npm run server\" \"npm run client\""
   }
 }

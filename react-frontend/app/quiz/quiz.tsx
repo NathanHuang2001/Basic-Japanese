@@ -47,9 +47,9 @@ export default function Quiz() {
         </div>
         {quizSelect === 2 ? (
           <>
-            <Row className="card--List">
+            <Row className="card--List justify-content-center g-2">
               {charList.map((characters: string, index: number) => (
-                <Col key={characters}>
+                <Col key={characters} xs="auto">
                   <ManyCard
                     character={characters}
                     result={
@@ -86,9 +86,12 @@ export default function Quiz() {
             />
           </>
         ) : null}
-        <span className="badge text-success fs-5">
-          {data && `You got ${data.correct_char} out of ${data.total} correct!`}
-        </span>
+        {/* Fixed-height slot so the Submit button doesn't move when the score appears */}
+        <div className="d-flex align-items-center justify-content-center" style={{ height: "2.5rem" }}>
+          <span className="badge text-success fs-5">
+            {data && `You got ${data.correct_char} out of ${data.total} correct!`}
+          </span>
+        </div>
         <button
           type="button"
           className="btn btn-outline-primary btn-lg"

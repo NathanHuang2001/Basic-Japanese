@@ -3,7 +3,7 @@ from rest_framework.decorators import action
 from .models import Item
 from .serializers import ItemSerializer
 from django.http import JsonResponse
-from .utils import hiragana_romanji_check, katakana_romanji_check, initialize_character_list
+from .utils import hiragana_romanji_check, katakana_romanji_check, initialize_character_list, initialize_match_lists
 import json
 
 # Create your views here.
@@ -46,11 +46,18 @@ class RomanjiViewSet(viewsets.ViewSet):
             amount = request.data.get('amount')
             script_type = request.data.get('script_type')
 
-            if script_type == 'hiragana' or script_type == 'katakana':
-                response = initialize_character_list(int(amount), script_type)
-            else:
+            component = request.data.get('component')  # optional, e.g. 'match'
+
+            if script_type != 'hiragana' and script_type != 'katakana':
                 return JsonResponse({'error': 'Invalid script type'}, status=400)
 
+            if component == 'match':
+                char_list, romanji_list = initialize_match_lists(int(amount), script_type)
+                return JsonResponse({'char_list': char_list, 'romanji_list': romanji_list})
+            elif component is not None:
+                return JsonResponse({'error': 'Invalid component'}, status=400)
+
+            response = initialize_character_list(int(amount), script_type)
             return JsonResponse({'char_list': response})
         else:
             return JsonResponse({'error': 'Invalid request method'}, status=405)

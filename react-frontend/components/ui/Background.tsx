@@ -1,3 +1,4 @@
+'use client'
 import { useFetchChar } from "../../lib/ProjectGetter";
 import { useMemo } from "react";
 
@@ -29,7 +30,7 @@ const Background: React.FC = () => {
     <div
       className="Web-Background"
       style={{
-        backgroundColor: "orange",
+        background: "linear-gradient(135deg, #ffd1dc 0%, #ffb7c5 45%, #ffcba4 100%)",
         position: "fixed",
         top: 0,
         left: 0,
@@ -53,6 +54,9 @@ const Background: React.FC = () => {
               width: pos.size,
               height: "auto",
               transform: "rotate(-30deg)",
+              mixBlendMode: "multiply",
+              opacity: 0.35,
+              pointerEvents: "none",
             }}
           />
         );
