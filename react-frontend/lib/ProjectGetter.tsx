@@ -30,31 +30,33 @@ export function useFetchItems() {
 }
 
 // Fetch initial japanese character list
-export function useFetchChar(amount: Number, script_type: string) {
-    const [charList, setCharList] = useState([]);
+export function useFetchChar(amount: number, script_type: string) {
+    const [charList, setCharList] = useState<string[]>([]);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
-    
-    const formData = new FormData();
-    formData.append('amount', JSON.stringify(amount));
-    formData.append('script_type', script_type);
-    
     useEffect(() => {
+        let ignore = false; // drop the response of an older amount if the user changed it meanwhile
         const fetchCharList = async () => {
+            setLoading(true);
             try {
-                const response = await axios.post('http://localhost:8000/api/romanji/initialize/', formData);
-                setCharList(response.data.char_list);
+                const response = await axios.post('http://localhost:8000/api/romanji/initialize/', {
+                    amount,
+                    script_type,
+                });
+                if (!ignore) setCharList(response.data.char_list);
             } catch (err) {
-                setError('Error fetching items');
+                if (!ignore) setError('Error fetching items');
             } finally {
-                setLoading(false);
+                if (!ignore) setLoading(false);
             }
         };
         fetchCharList();
-    }, []);
+        return () => {
+            ignore = true;
+        };
+    }, [amount, script_type]);
     return {charList, loading, error};
 }
-
 // Fetch the characters and the shuffled romaji readings for the matching game
 export function useFetchMatch(amount: number, script_type: string) {
     const [charList, setCharList] = useState<string[]>([]);
@@ -80,6 +82,36 @@ export function useFetchMatch(amount: number, script_type: string) {
         fetchMatch();
     }, [amount, script_type]);
     return {charList, romanjiList, loading, error};
+}
+// Fetch every character of a script for the chart. Fetches again when the script changes.
+// The chart is empty until the characters of the requested script have arrived, so it never holds the previous script.
+export function useFetchChart(script_type: string) {
+    const [loaded, setLoaded] = useState<{script: string, chart: string[]} | null>(null);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+    useEffect(() => {
+        let ignore = false; // drop the response of an older script if the user switched meanwhile
+        const fetchChart = async () => {
+            setLoading(true);
+            setError(null);
+            try {
+                const response = await axios.get('http://localhost:8000/api/romanji/chart/', {
+                    params: { script_type },
+                });
+                if (!ignore) setLoaded({script: script_type, chart: response.data.chart});
+            } catch (err) {
+                if (!ignore) setError('Error fetching chart');
+            } finally {
+                if (!ignore) setLoading(false);
+            }
+        };
+        fetchChart();
+        return () => {
+            ignore = true;
+        };
+    }, [script_type]);
+    const chart = loaded?.script === script_type ? loaded.chart : [];
+    return {chart, loading, error};
 }
 // Submit the connected pairs of the matching game and keep the result of each kana card.
 // An unconnected kana is sent as an empty string, which counts as wrong.
@@ -143,12 +175,16 @@ export function useFetchRomanjiCheck(inputValues: string[], answerValues: string
 // Check onChange for character input and update the formData accordingly
 export function useHandleInputChange(number: number) {
     const [inputValues, setInputValues] = useState<string[]>(new Array(number).fill(""));
-
+    // A new number of characters means a new set of characters, so start with empty answers
+    const [count, setCount] = useState<number>(number);
+    if (count !== number) {
+        setCount(number);
+        setInputValues(new Array(number).fill(""));
+    }
     const handleChange = (index: number, e: React.ChangeEvent<HTMLInputElement>) => {
         const newValues = [...inputValues];
         newValues[index] = e.target.value;
         setInputValues(newValues);
     }
-
     return {inputValues, handleChange};
 }

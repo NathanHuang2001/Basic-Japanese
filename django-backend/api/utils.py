@@ -71,6 +71,14 @@ romanji_list = [
     "gya", "gyu", "gyo", "ja", "ju", "jo", "bya", "byu", "byo", "pya", "pyu", "pyo"
 ]
 
+## Return all the character from the list of script_type
+
+def generate_chart(script_type: str):
+    if script_type == 'hiragana':
+        return list(hiragana_hashmap.keys())
+    else:
+        return list(katakana_hashmap.keys())
+
 ## Generates a character list based on the amount and script type (hiragana or katakana)
 def initialize_character_list(amount: int, script_type: str):
 

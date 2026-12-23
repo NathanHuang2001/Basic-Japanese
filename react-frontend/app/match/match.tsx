@@ -1,11 +1,11 @@
 'use client'
 import { useRef, useState } from "react";
-import { Container } from "react-bootstrap";
+import PageContainer from "@/components/ui/PageContainer";
 import MatchKanaCard from "@/components/features/MatchKanaCard";
 import MatchRomanjiCard from "@/components/features/MatchRomanjiCard";
 import { useFetchMatch, useFetchMatchCheck } from "@/lib/ProjectGetter";
 import { Connections } from "@/lib/matchConnections";
-import MatchLines, { useMatchSelection } from "./matchLines";
+import MatchLines, { useMatchSelection } from "@/components/ui/matchLines";
 
 const SCRIPT = "hiragana";
 const AMOUNT = 10;
@@ -41,7 +41,7 @@ export default function Match() {
 
   return (
     <div>
-      <Container className="d-flex align-items-center justify-content-center flex-column bg-white border border-dark p-4">
+      <PageContainer>
         <h1 className="h4 mb-1">Match the characters</h1>
         <p className="text-muted mb-4">Click a kana, then click its romaji to connect them.</p>
         {loading ? (
@@ -117,7 +117,7 @@ export default function Match() {
         >
           Submit
         </button>
-      </Container>
+      </PageContainer>
     </div>
   );
 }

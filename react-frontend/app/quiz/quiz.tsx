@@ -1,7 +1,9 @@
 'use client'
 
 import { useState } from "react";
-import { Container, Row, Col } from "react-bootstrap";
+import { Row, Col } from "react-bootstrap";
+import AmountStepper from "@/components/ui/AmountStepper";
+import PageContainer from "@/components/ui/PageContainer";
 import "./quiz.module.css";
 import ManyCard from "@/components/features/ManyCard";
 import SingleCard from "@/components/features/SingleCard";
@@ -13,37 +15,51 @@ import {
 
 
 export default function Quiz() {
-  const { charList } = useFetchChar(20, "hiragana");
-  const { inputValues, handleChange } = useHandleInputChange(20);
-  const { data, handleSubmit } = useFetchRomanjiCheck(
+  const [amount, setAmount] = useState(10);
+  const { charList } = useFetchChar(amount, "hiragana");
+  const { inputValues, handleChange } = useHandleInputChange(charList.length);
+  const { data, setData, handleSubmit } = useFetchRomanjiCheck(
     inputValues,
     charList,
   );
   const result_set: Set<string> = new Set(data?.incorrect_list);
   const [currentIndex, setCurrentIndex] = useState(0);
+  // A new set of characters starts without a result and on the first card
+  const [shownList, setShownList] = useState(charList);
+  if (shownList !== charList) {
+    setShownList(charList);
+    setData(null);
+    setCurrentIndex(0);
+  }
   const [quizSelect, setQuizSelect] = useState(2);
 
   return (
     <div>
-      <Container className="w-80 d-flex align-items-center justify-content-center flex-column bg-white border border-dark p-4">
-        <div className="btn-group btn-group-toggle" data-toggle="buttons">
-          <label className="btn btn-secondary">
-            <input
-              type="radio"
-              className="btn-check"
-              onClick={() => setQuizSelect(1)}
-              checked
-            />{" "}
-            Single
-          </label>
-          <label className="btn btn-secondary">
-            <input
-              type="radio"
-              className="btn-check"
-              onClick={() => setQuizSelect(2)}
-            />{" "}
-            Many
-          </label>
+      <PageContainer>
+        <div className="d-flex align-items-center justify-content-center flex-wrap gap-3">
+          <div className="btn-group btn-group-toggle" data-toggle="buttons">
+            <label className="btn btn-secondary">
+              <input
+                type="radio"
+                className="btn-check"
+                onClick={() => setQuizSelect(1)}
+                checked
+              />{" "}
+              Single
+            </label>
+            <label className="btn btn-secondary">
+              <input
+                type="radio"
+                className="btn-check"
+                onClick={() => setQuizSelect(2)}
+              />{" "}
+              Many
+            </label>
+          </div>
+          <div className="d-flex align-items-center gap-2">
+            <span className="text-muted">Characters</span>
+            <AmountStepper value={amount} onChange={setAmount} min={1} max={104} label="Number of characters" />
+          </div>
         </div>
         {quizSelect === 2 ? (
           <>
@@ -99,7 +115,7 @@ export default function Quiz() {
         >
           Submit
         </button>
-      </Container>
+      </PageContainer>
     </div>
   );
 }
