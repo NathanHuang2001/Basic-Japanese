@@ -3,7 +3,7 @@ from rest_framework.decorators import action
 from .models import Item
 from .serializers import ItemSerializer
 from django.http import JsonResponse
-from .utils import hiragana_romanji_check, katakana_romanji_check, initialize_character_list, initialize_match_lists, generate_chart
+from .utils import hiragana_romanji_check, katakana_romanji_check, initialize_character_list, initialize_match_lists, generate_chart, generate_chart_romanji
 import json
 
 # Create your views here.
@@ -67,6 +67,6 @@ class RomanjiViewSet(viewsets.ViewSet):
         if request.method == "GET":
             script_type = request.query_params.get('script_type')
             response = generate_chart(script_type)
-            return JsonResponse({'chart': response})
+            return JsonResponse({'chart': response, 'romanji': generate_chart_romanji(script_type)})
         else:
             return JsonResponse({'error': 'Invalid request method'}, status=405)

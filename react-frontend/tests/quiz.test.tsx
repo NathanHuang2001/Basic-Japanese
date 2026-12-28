@@ -52,4 +52,51 @@ describe('Quiz amount', () => {
     await waitFor(() => expect(screen.getAllByRole('textbox')).toHaveLength(11));
     expect((screen.getAllByRole('textbox')[0] as HTMLInputElement).value).toBe('');
   });
+
+  it('starts on Many and switches to Single', async () => {
+    render(<Quiz />);
+    await waitFor(() => expect(screen.getAllByRole('textbox')).toHaveLength(10));
+    expect((screen.getByLabelText('Many') as HTMLInputElement).checked).toBe(true);
+    expect((screen.getByLabelText('Single') as HTMLInputElement).checked).toBe(false);
+    await userEvent.click(screen.getByLabelText('Single'));
+    expect((screen.getByLabelText('Single') as HTMLInputElement).checked).toBe(true);
+    expect(screen.getAllByRole('textbox')).toHaveLength(1);
+  });
+
+  it('starts on hiragana and switches to katakana', async () => {
+    render(<Quiz />);
+    await waitFor(() => expect(screen.getAllByRole('textbox')).toHaveLength(10));
+    expect((screen.getByLabelText(/Hiragana/) as HTMLInputElement).checked).toBe(true);
+    expect(screen.getAllByAltText('Logo')[0].getAttribute('src')).toContain('/hiragana/');
+
+    await userEvent.click(screen.getByLabelText(/Katakana/));
+    expect(mockPost).toHaveBeenLastCalledWith(
+      'http://localhost:8000/api/romanji/initialize/',
+      { amount: 10, script_type: 'katakana' },
+    );
+    // The images change together with the characters, once the new ones have arrived
+    await waitFor(() => expect(screen.getAllByAltText('Logo')[0].getAttribute('src')).toContain('/katakana/'));
+  });
+
+  it('clears typed answers when the script changes', async () => {
+    render(<Quiz />);
+    await waitFor(() => expect(screen.getAllByRole('textbox')).toHaveLength(10));
+    await userEvent.type(screen.getAllByRole('textbox')[0], 'ka');
+    await userEvent.click(screen.getByLabelText(/Katakana/));
+    await waitFor(() => expect(screen.getAllByAltText('Logo')[0].getAttribute('src')).toContain('/katakana/'));
+    expect((screen.getAllByRole('textbox')[0] as HTMLInputElement).value).toBe('');
+  });
+
+  it('checks the answers against the script that is on the page', async () => {
+    render(<Quiz />);
+    await waitFor(() => expect(screen.getAllByRole('textbox')).toHaveLength(10));
+    await userEvent.click(screen.getByLabelText(/Katakana/));
+    await waitFor(() => expect(screen.getAllByAltText('Logo')[0].getAttribute('src')).toContain('/katakana/'));
+    mockPost.mockClear();
+    await userEvent.click(screen.getByRole('button', { name: 'Submit' }));
+    expect(mockPost).toHaveBeenCalledWith(
+      'http://localhost:8000/api/romanji/check/',
+      expect.objectContaining({ script_type: 'katakana' }),
+    );
+  });
 });

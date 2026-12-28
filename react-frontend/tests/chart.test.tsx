@@ -6,7 +6,8 @@ import { useFetchChart } from '@/lib/ProjectGetter';
 // 104 stand-in characters in the order the backend returns them: c0 is the first vowel, c103 the last combination
 jest.mock('@/lib/ProjectGetter', () => {
   const chart = Array.from({ length: 104 }, (_, i) => `c${i}`);
-  return { useFetchChart: jest.fn(() => ({ chart, loading: false, error: null })) };
+  const romanji = Array.from({ length: 104 }, (_, i) => `r${i}`);
+  return { useFetchChart: jest.fn(() => ({ chart, romanji, loading: false, error: null })) };
 });
 
 const section = (container: HTMLElement, script: string) =>
@@ -26,8 +27,8 @@ const position = (scope: HTMLElement, character: string) => {
 describe('Chart', () => {
   it('starts on hiragana', () => {
     const { container } = render(<Chart />);
-    expect((screen.getByLabelText('Hiragana') as HTMLInputElement).checked).toBe(true);
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('hiragana chart');
+    expect((screen.getByLabelText(/Hiragana/) as HTMLInputElement).checked).toBe(true);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Hiragana Chart');
     expect(section(container, 'hiragana').hidden).toBe(false);
     expect(section(container, 'katakana').hidden).toBe(true);
   });
@@ -44,15 +45,15 @@ describe('Chart', () => {
     expect(hiraganaImage.getAttribute('src')).toContain('hiragana/');
     expect(within(section(container, 'katakana')).getByAltText('c0').getAttribute('src')).toContain('katakana/');
 
-    await userEvent.click(screen.getByLabelText('Katakana'));
-    expect((screen.getByLabelText('Katakana') as HTMLInputElement).checked).toBe(true);
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('katakana chart');
+    await userEvent.click(screen.getByLabelText(/Katakana/));
+    expect((screen.getByLabelText(/Katakana/) as HTMLInputElement).checked).toBe(true);
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Katakana Chart');
     expect(section(container, 'hiragana').hidden).toBe(true);
     expect(section(container, 'katakana').hidden).toBe(false);
     // The hiragana images are still in the page, so nothing has to load again when switching back
     expect(within(section(container, 'hiragana')).getByAltText('c0')).toBe(hiraganaImage);
 
-    await userEvent.click(screen.getByLabelText('Hiragana'));
+    await userEvent.click(screen.getByLabelText(/Hiragana/));
     expect(section(container, 'hiragana').hidden).toBe(false);
     expect(section(container, 'katakana').hidden).toBe(true);
   });
@@ -81,5 +82,31 @@ describe('Chart', () => {
     expect(position(scope, 'c71')).toEqual({ row: 'ky', column: 'a' });
     expect(position(scope, 'c103')).toEqual({ row: 'py', column: 'o' });
     expect(within(scope).getAllByRole('table')).toHaveLength(3);
+  });
+
+  it('puts a speaker under every character, named after its reading', () => {
+    const { container } = render(<Chart />);
+    const scope = section(container, 'hiragana');
+    expect(within(scope).getAllByRole('button', { name: /^Play / })).toHaveLength(104);
+    // c5 is the first kana of the k row, so its speaker sits in the same cell, below the image
+    const cell = within(scope).getByAltText('c5').closest('td') as HTMLTableCellElement;
+    const speaker = within(cell).getByRole('button', { name: 'Play r5' });
+    expect(cell.querySelector('img')!.compareDocumentPosition(speaker) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('labels each table', () => {
+    const { container } = render(<Chart />);
+    const headings = within(section(container, 'hiragana')).getAllByRole('heading', { level: 2 });
+    expect(headings.map((h) => h.textContent)).toEqual([
+      'Basic',
+      'Dakuten and handakuten',
+      'Combinations',
+    ]);
+  });
+
+  it('shows the reading under each character', () => {
+    const { container } = render(<Chart />);
+    const cell = within(section(container, 'hiragana')).getByAltText('c5').closest('td') as HTMLTableCellElement;
+    expect(within(cell).getByText('r5')).toBeTruthy();
   });
 });

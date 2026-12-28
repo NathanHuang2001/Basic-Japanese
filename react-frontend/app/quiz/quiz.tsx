@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Row, Col } from "react-bootstrap";
 import AmountStepper from "@/components/ui/AmountStepper";
 import PageContainer from "@/components/ui/PageContainer";
+import SegmentedSwitch from "@/components/ui/SegmentedSwitch";
 import "./quiz.module.css";
 import ManyCard from "@/components/features/ManyCard";
 import SingleCard from "@/components/features/SingleCard";
@@ -12,15 +13,19 @@ import {
   useFetchRomanjiCheck,
   useHandleInputChange,
 } from "@/lib/ProjectGetter";
+import { Script, SCRIPT_OPTIONS } from "@/lib/scripts";
 
 
 export default function Quiz() {
   const [amount, setAmount] = useState(10);
-  const { charList } = useFetchChar(amount, "hiragana");
-  const { inputValues, handleChange } = useHandleInputChange(charList.length);
+  const [script, setScript] = useState<Script>("hiragana");
+  // charScript is the script of the characters on the page, which changes once the new ones have arrived
+  const { charList, charScript } = useFetchChar(amount, script);
+  const { inputValues, handleChange } = useHandleInputChange(charList.length, charList);
   const { data, setData, handleSubmit } = useFetchRomanjiCheck(
     inputValues,
     charList,
+    charScript,
   );
   const result_set: Set<string> = new Set(data?.incorrect_list);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -37,25 +42,23 @@ export default function Quiz() {
     <div>
       <PageContainer>
         <div className="d-flex align-items-center justify-content-center flex-wrap gap-3">
-          <div className="btn-group btn-group-toggle" data-toggle="buttons">
-            <label className="btn btn-secondary">
-              <input
-                type="radio"
-                className="btn-check"
-                onClick={() => setQuizSelect(1)}
-                checked
-              />{" "}
-              Single
-            </label>
-            <label className="btn btn-secondary">
-              <input
-                type="radio"
-                className="btn-check"
-                onClick={() => setQuizSelect(2)}
-              />{" "}
-              Many
-            </label>
-          </div>
+          <SegmentedSwitch
+            name="quiz-mode"
+            label="Quiz mode"
+            value={quizSelect === 1 ? "single" : "many"}
+            onChange={(mode) => setQuizSelect(mode === "single" ? 1 : 2)}
+            options={[
+              { value: "single", title: "Single" },
+              { value: "many", title: "Many" },
+            ]}
+          />
+          <SegmentedSwitch
+            name="quiz-script"
+            label="Script"
+            value={script}
+            onChange={setScript}
+            options={SCRIPT_OPTIONS}
+          />
           <div className="d-flex align-items-center gap-2">
             <span className="text-muted">Characters</span>
             <AmountStepper value={amount} onChange={setAmount} min={1} max={104} label="Number of characters" />
@@ -78,6 +81,7 @@ export default function Quiz() {
                     index={index}
                     handleChange={handleChange}
                     inputValues={inputValues}
+                    script={charScript}
                   />
                 </Col>
               ))}
@@ -99,6 +103,7 @@ export default function Quiz() {
               inputValues={inputValues}
               length={charList.length}
               handleChange={handleChange}
+              script={charScript}
             />
           </>
         ) : null}

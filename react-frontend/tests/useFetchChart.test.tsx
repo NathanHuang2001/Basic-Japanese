@@ -10,7 +10,7 @@ describe('useFetchChart', () => {
   beforeEach(() => mockGet.mockReset());
 
   it('requests the chart for the script and returns the characters', async () => {
-    mockGet.mockResolvedValue({ data: { chart: ['あ', 'い'] } });
+    mockGet.mockResolvedValue({ data: { chart: ['あ', 'い'], romanji: ['a', 'i'] } });
     const { result } = renderHook(() => useFetchChart('hiragana'));
     expect(result.current.loading).toBe(true);
     await waitFor(() => expect(result.current.loading).toBe(false));
@@ -18,6 +18,7 @@ describe('useFetchChart', () => {
       params: { script_type: 'hiragana' },
     });
     expect(result.current.chart).toEqual(['あ', 'い']);
+    expect(result.current.romanji).toEqual(['a', 'i']);
   });
 
   it('fetches again when the script changes', async () => {

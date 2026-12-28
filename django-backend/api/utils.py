@@ -79,6 +79,13 @@ def generate_chart(script_type: str):
     else:
         return list(katakana_hashmap.keys())
 
+## Return the romaji reading of every character of generate_chart, in the same order
+def generate_chart_romanji(script_type: str):
+    if script_type == 'hiragana':
+        return list(hiragana_hashmap.values())
+    else:
+        return list(katakana_hashmap.values())
+
 ## Generates a character list based on the amount and script type (hiragana or katakana)
 def initialize_character_list(amount: int, script_type: str):
 

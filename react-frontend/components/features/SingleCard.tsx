@@ -8,8 +8,9 @@ const QuizCard: React.FC<{
   setCurrentIndex: React.Dispatch<React.SetStateAction<number>>;
   handleChange: (index: number, e: React.ChangeEvent<HTMLInputElement>) => void;
   inputValues: string[];
+  script?: "hiragana" | "katakana";
   length: number;
-}> = ({ character, result, index, setCurrentIndex, inputValues, length, handleChange }) => {
+}> = ({ character, result, index, setCurrentIndex, inputValues, length, handleChange, script = "hiragana" }) => {
   return (
     <div className="w-100 d-flex align-items-center justify-content-center gap-3 my-2">
       <Button
@@ -27,7 +28,7 @@ const QuizCard: React.FC<{
         gap={1}
       >
         <img
-          src={`${API_BASE}/static/images/hiragana/${character}.png`}
+          src={`${API_BASE}/static/images/${script}/${character}.png`}
           width="200"
           height="200"
           alt="Logo"

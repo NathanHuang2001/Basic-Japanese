@@ -88,4 +88,26 @@ describe('Match', () => {
       expect((screen.getByRole('button', { name: 'Submit' }) as HTMLButtonElement).disabled).toBe(true),
     );
   });
+
+  it('switches to katakana, asking for new characters and clearing the lines', async () => {
+    const { container } = await renderMatch();
+    expect((screen.getByLabelText(/Hiragana/) as HTMLInputElement).checked).toBe(true);
+    await connectPair('あ', 'a');
+    expect(container.querySelectorAll('line')).toHaveLength(1);
+
+    await userEvent.click(screen.getByLabelText(/Katakana/));
+    expect(mockPost).toHaveBeenLastCalledWith(
+      expect.stringContaining('/initialize/'),
+      { amount: 10, script_type: 'katakana', component: 'match' },
+    );
+    await waitFor(() => expect(container.querySelectorAll('line')).toHaveLength(0));
+    expect(screen.getByAltText('あ').getAttribute('src')).toContain('/katakana/');
+  });
+
+  it('shows the directions and the titles of the two columns', async () => {
+    await renderMatch();
+    expect(screen.getByText('Click a kana, then click its romaji to connect them.')).toBeTruthy();
+    expect(screen.getByText('Kana')).toBeTruthy();
+    expect(screen.getByText('Romaji')).toBeTruthy();
+  });
 });

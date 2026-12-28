@@ -1,25 +1,52 @@
 'use client'
-import { useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import PageContainer from "@/components/ui/PageContainer";
 import MatchKanaCard from "@/components/features/MatchKanaCard";
 import MatchRomanjiCard from "@/components/features/MatchRomanjiCard";
 import { useFetchMatch, useFetchMatchCheck } from "@/lib/ProjectGetter";
 import { Connections } from "@/lib/matchConnections";
+import { Script, SCRIPT_OPTIONS } from "@/lib/scripts";
+import SegmentedSwitch from "@/components/ui/SegmentedSwitch";
 import MatchLines, { useMatchSelection } from "@/components/ui/matchLines";
 
-const SCRIPT = "hiragana";
 const AMOUNT = 10;
 
+// Same pink-to-orange gradient as "Dojo" in the navbar
+const ACCENT = "linear-gradient(90deg, #d6336c, #f76707)";
+
+// Title of a column: small spaced capitals in the accent pink with a short gradient bar under it
+function GroupTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="text-center">
+      <div className="text-uppercase fw-bold" style={{ letterSpacing: "0.2em", fontSize: "0.75rem", color: "#d6336c" }}>
+        {children}
+      </div>
+      <div className="mx-auto mt-1 rounded-pill" style={{ width: 28, height: 3, background: ACCENT }} />
+    </div>
+  );
+}
+
 export default function Match() {
-  const { charList, romanjiList, loading, error } = useFetchMatch(AMOUNT, SCRIPT);
+  const [script, setScript] = useState<Script>("hiragana");
+  // charScript is the script of the characters on the page, which changes once the new ones have arrived
+  const { charList, romanjiList, charScript, loading, error } = useFetchMatch(AMOUNT, script);
   const [connections, setConnections] = useState<Connections>({});
   const [selected, setSelected] = useState<number | null>(null);
   const { status, setStatus, score, setScore, submitting, handleSubmit } = useFetchMatchCheck(
     charList,
     romanjiList,
     connections,
-    SCRIPT,
+    charScript,
   );
+  // New characters start without lines, selection or result
+  const [shownList, setShownList] = useState(charList);
+  if (shownList !== charList) {
+    setShownList(charList);
+    setConnections({});
+    setSelected(null);
+    setStatus({});
+    setScore(null);
+  }
 
   const boardRef = useRef<HTMLDivElement>(null);
   const leftRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -42,8 +69,23 @@ export default function Match() {
   return (
     <div>
       <PageContainer>
-        <h1 className="h4 mb-1">Match the characters</h1>
-        <p className="text-muted mb-4">Click a kana, then click its romaji to connect them.</p>
+        <SegmentedSwitch name="match-script" label="Script" value={script} onChange={setScript} options={SCRIPT_OPTIONS} />
+        {/* Title and directions in one style: spaced capitals, the title between two fine lines like the chart's */}
+        <div className="text-center mt-4 mb-4 w-100" style={{ maxWidth: 520 }}>
+          <div className="d-flex align-items-center gap-3">
+            <span className="flex-grow-1" style={{ height: 1, background: "rgba(0, 0, 0, 0.25)" }} />
+            <h1
+              className="h6 mb-0 text-uppercase fw-semibold"
+              style={{ letterSpacing: "0.3em", color: "#343a40" }}
+            >
+              Match the characters
+            </h1>
+            <span className="flex-grow-1" style={{ height: 1, background: "rgba(0, 0, 0, 0.25)" }} />
+          </div>
+          <p className="mt-2 mb-0 text-uppercase" style={{ letterSpacing: "0.15em", fontSize: "0.7rem", color: "#6c757d" }}>
+            Click a kana, then click its romaji to connect them.
+          </p>
+        </div>
         {loading ? (
           <p>Loading...</p>
         ) : error ? (
@@ -55,7 +97,7 @@ export default function Match() {
             ref={boardRef}
           >
             <div className="d-flex flex-column gap-3">
-              <div className="text-center fw-semibold">Kana</div>
+              <GroupTitle>Kana</GroupTitle>
               {charList.map((character, index) => (
                 <MatchKanaCard
                   key={character}
@@ -63,7 +105,7 @@ export default function Match() {
                     leftRefs.current[index] = el;
                   }}
                   character={character}
-                  script={SCRIPT}
+                  script={charScript}
                   index={index}
                   state={leftState(index)}
                   disabled={isLeftLocked(index)}
@@ -74,7 +116,7 @@ export default function Match() {
             {/* Empty space between the columns, reserved for the connecting lines */}
             <div className="position-relative align-self-stretch" aria-hidden="true" />
             <div className="d-flex flex-column gap-3">
-              <div className="text-center fw-semibold">Romaji</div>
+              <GroupTitle>Romaji</GroupTitle>
               {romanjiList.map((reading, index) => (
                 <MatchRomanjiCard
                   key={`${reading}-${index}`}

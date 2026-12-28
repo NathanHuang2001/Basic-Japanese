@@ -9,14 +9,15 @@ const QuizCard: React.FC<{
   index: number;
   handleChange: (index: number, e: React.ChangeEvent<HTMLInputElement>) => void;
   inputValues: string[];
-}> = ({ character, result, index, handleChange, inputValues }) => {
+  script?: "hiragana" | "katakana";
+}> = ({ character, result, index, handleChange, inputValues, script = "hiragana" }) => {
   return (
     <Stack
       style={{ maxWidth: "230px" }}
       className="p-0.5 my-0.5 d-flex flex-column align-items-center border"
     >
       <img
-        src={`${API_BASE}/static/images/hiragana/${character}.png`}
+        src={`${API_BASE}/static/images/${script}/${character}.png`}
         width="200"
         height="200"
         alt="Logo"
