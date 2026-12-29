@@ -146,6 +146,12 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# Behind nginx with HTTPS (DJANGO_HTTPS=1): trust nginx's X-Forwarded-Proto header and keep the cookies on https
+if os.environ.get('DJANGO_HTTPS') == '1':
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
 STATIC_ROOT = BASE_DIR / 'staticfiles'  # where collectstatic puts the files for a server
 WHITENOISE_MIMETYPES = {'.wav': 'audio/wav'}  # so the audio clips are served as audio on every system
 
