@@ -19,7 +19,7 @@ describe('CharacterAudio', () => {
     render(<CharacterAudio reading="shi" />);
     await userEvent.click(screen.getByRole('button', { name: 'Play shi' }));
     expect(created).toHaveLength(1);
-    expect(created[0].src).toBe('http://127.0.0.1:8000/static/audio/romanji/shi.wav');
+    expect(created[0].src).toBe('http://localhost:8000/static/audio/romanji/shi.wav');
     expect(created[0].play).toHaveBeenCalled();
   });
 

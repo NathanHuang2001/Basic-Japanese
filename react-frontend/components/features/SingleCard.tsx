@@ -1,6 +1,6 @@
 import { Button, Stack } from "react-bootstrap";
 import React from "react";
-const API_BASE = "http://127.0.0.1:8000";
+import { API_BASE } from "@/lib/api";
 const QuizCard: React.FC<{
   character: string;
   result: number;

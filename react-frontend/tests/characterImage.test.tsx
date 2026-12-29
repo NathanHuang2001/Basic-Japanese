@@ -6,7 +6,7 @@ describe('CharacterImage', () => {
     render(<CharacterImage character="あ" />);
     const img = screen.getByRole('img');
     expect(img.getAttribute('src')).toBe(
-      `http://127.0.0.1:8000/static/images/hiragana/${encodeURIComponent('あ')}.png`,
+      `http://localhost:8000/static/images/hiragana/${encodeURIComponent('あ')}.png`,
     );
     expect(img.getAttribute('alt')).toBe('あ');
   });

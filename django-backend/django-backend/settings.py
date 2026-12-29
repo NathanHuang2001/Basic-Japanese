@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+from django.core.exceptions import ImproperlyConfigured
 from pathlib import Path
 import os
 
@@ -20,13 +21,28 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
+def env_list(name, default=''):
+    # A comma separated environment variable as a list, e.g. DJANGO_ALLOWED_HOSTS=1.2.3.4,example.com
+    return [item.strip() for item in os.environ.get(name, default).split(',') if item.strip()]
+
+
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-%%%b&ohv*it9@g6vtzy25l53=k3mbt^&ar_#i=o3+v2^f+xzm#'
+# The default is for local development only. A server sets DJANGO_SECRET_KEY.
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-%%%b&ohv*it9@g6vtzy25l53=k3mbt^&ar_#i=o3+v2^f+xzm#',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Debug stays on for local development. A server sets DJANGO_DEBUG=0.
+DEBUG = os.environ.get('DJANGO_DEBUG', '1') == '1'
 
-ALLOWED_HOSTS = []
+if not DEBUG and SECRET_KEY.startswith('django-insecure-'):
+    raise ImproperlyConfigured('Set DJANGO_SECRET_KEY to a private value when DJANGO_DEBUG=0.')
+
+# Addresses the site is served from, e.g. the public IP of the server
+ALLOWED_HOSTS = env_list('DJANGO_ALLOWED_HOSTS')
+CSRF_TRUSTED_ORIGINS = env_list('DJANGO_CSRF_TRUSTED_ORIGINS')  # e.g. http://1.2.3.4
 
 
 # Application definition
@@ -54,9 +70,14 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-]
+CORS_ALLOWED_ORIGINS = env_list('DJANGO_CORS_ORIGINS', 'http://localhost:3000')
+
+# Without debug, runserver no longer serves static files, so WhiteNoise serves the collected ones
+if not DEBUG:
+    MIDDLEWARE.insert(
+        MIDDLEWARE.index('django.middleware.security.SecurityMiddleware') + 1,
+        'whitenoise.middleware.WhiteNoiseMiddleware',
+    )
 
 ROOT_URLCONF = 'django-backend.urls'
 
@@ -124,6 +145,9 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'  # where collectstatic puts the files for a server
+WHITENOISE_MIMETYPES = {'.wav': 'audio/wav'}  # so the audio clips are served as audio on every system
 
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'static'),

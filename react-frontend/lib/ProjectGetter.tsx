@@ -4,6 +4,7 @@ import {useState, useEffect} from 'react';
 import {Items, MatchStatus, Result} from '../types/types';
 import {Connections} from './matchConnections';
 import {Script} from './scripts';
+import {API_BASE} from './api';
 import axios from 'axios';
 
 const EMPTY_LIST: string[] = [];
@@ -17,7 +18,7 @@ export function useFetchItems() {
     useEffect(() => {
         const fetchItems = async () => {
             try {
-                const response = await axios.get<Items[]>('http://localhost:8000/api/items/');
+                const response = await axios.get<Items[]>(`${API_BASE}/api/items/`);
                 setItems(response.data);
             } catch (err) {
                 setError('Error fetching items');
@@ -43,7 +44,7 @@ export function useFetchChar(amount: number, script_type: Script) {
         const fetchCharList = async () => {
             setLoading(true);
             try {
-                const response = await axios.post('http://localhost:8000/api/romanji/initialize/', {
+                const response = await axios.post(`${API_BASE}/api/romanji/initialize/`, {
                     amount,
                     script_type,
                 });
@@ -71,7 +72,7 @@ export function useFetchMatch(amount: number, script_type: Script) {
         let ignore = false; // drop the response of an older script if the user switched meanwhile
         const fetchMatch = async () => {
             try {
-                const response = await axios.post('http://localhost:8000/api/romanji/initialize/', {
+                const response = await axios.post(`${API_BASE}/api/romanji/initialize/`, {
                     amount,
                     script_type,
                     component: 'match',
@@ -106,7 +107,7 @@ export function useFetchChart(script_type: string) {
             setLoading(true);
             setError(null);
             try {
-                const response = await axios.get('http://localhost:8000/api/romanji/chart/', {
+                const response = await axios.get(`${API_BASE}/api/romanji/chart/`, {
                     params: { script_type },
                 });
                 if (!ignore) setLoaded({script: script_type, chart: response.data.chart, romanji: response.data.romanji ?? []});
@@ -138,7 +139,7 @@ export function useFetchMatchCheck(charList: string[], romanjiList: string[], co
             const answers = charList.map((_, i) =>
                 connections[i] !== undefined ? romanjiList[connections[i]] : "",
             );
-            const response = await axios.post<Result>('http://localhost:8000/api/romanji/check/', {
+            const response = await axios.post<Result>(`${API_BASE}/api/romanji/check/`, {
                 input_char: answers,
                 answer_char: charList,
                 script_type,
@@ -170,7 +171,7 @@ export function useFetchRomanjiCheck(inputValues: string[], answerValues: string
         setError("");
 
         try {
-            const response = await axios.post('http://localhost:8000/api/romanji/check/',{
+            const response = await axios.post(`${API_BASE}/api/romanji/check/`,{
                 input_char: inputValues,
                 answer_char: answerValues,
                 script_type,

@@ -1,6 +1,5 @@
 import React from "react";
-
-const API_BASE = "http://127.0.0.1:8000";
+import { API_BASE } from "@/lib/api";
 
 // Shows the image the backend serves for a kana character, e.g. "あ" -> static/images/hiragana/あ.png.
 // It is printed in front of public/grid-background.png, a square with a dotted horizontal and vertical guide
