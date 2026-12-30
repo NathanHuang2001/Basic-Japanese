@@ -1,11 +1,6 @@
 # Moji Dojo
 
-Moji Dojo is an interactive website for learning the basic Japanese writing systems:
-
-- Hiragana
-- Katakana
-- Kanji
-- Romanji (romaji)
+Moji Dojo is an interactive website for learning the basic Japanese writing characters, Hiragana and Katakana.
 
 It includes character charts, pronunciation audio, quizzes, and matching exercises.
 
