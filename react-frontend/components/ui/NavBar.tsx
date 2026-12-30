@@ -52,7 +52,7 @@ const NavBar: React.FC = () => {
         <Navbar.Brand as={Link} href="/" className="fs-5" aria-label="Moji Dojo">
           <Brand />
         </Navbar.Brand>
-        <Navbar.Toggle aria-controls="main-nav" />
+        <Navbar.Toggle aria-controls="main-nav" style={{ minWidth: 44, minHeight: 44 }} />
         <Navbar.Collapse id="main-nav">
           <Nav className="ms-auto gap-1">
             {LINKS.map(({ href, label, jp }) => {

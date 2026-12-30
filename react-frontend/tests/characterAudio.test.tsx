@@ -35,4 +35,11 @@ describe('CharacterAudio', () => {
     expect(created[0].pause).toHaveBeenCalled();
     expect(created[1].play).toHaveBeenCalled();
   });
+
+  it('is large enough to tap on a phone', () => {
+    render(<CharacterAudio reading="a" />);
+    const button = screen.getByRole('button', { name: 'Play a' });
+    expect(button.style.minWidth).toBe('44px');
+    expect(button.style.minHeight).toBe('44px');
+  });
 });

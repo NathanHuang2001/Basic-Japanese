@@ -43,6 +43,7 @@ function SegmentedSwitch<T extends string>({
               className="btn rounded-pill px-4 d-flex flex-column align-items-center justify-content-center border-0"
               htmlFor={id}
               style={{
+                minHeight: 44,
                 lineHeight: 1.15,
                 background: active ? ACCENT : "transparent",
                 color: active ? "#fff" : "#495057",

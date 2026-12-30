@@ -26,4 +26,9 @@ describe('SegmentedSwitch', () => {
     expect(screen.getByText('second')).toBeTruthy();
     expect(screen.getByRole('group', { name: 'Choice' })).toBeTruthy();
   });
+
+  it('keeps every option at least 44px high to tap', () => {
+    render(<SegmentedSwitch name="n" label="Choice" options={options} value="one" onChange={() => {}} />);
+    expect(screen.getByText('One').closest('label')!.style.minHeight).toBe('44px');
+  });
 });

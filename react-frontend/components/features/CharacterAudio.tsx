@@ -20,7 +20,8 @@ const CharacterAudio: React.FC<{ reading: string }> = ({ reading }) => {
   return (
     <button
       type="button"
-      className={`btn btn-sm ${playing ? "btn-secondary" : "btn-outline-secondary"} d-inline-flex align-items-center`}
+      className={`btn ${playing ? "btn-secondary" : "btn-outline-secondary"} d-inline-flex align-items-center justify-content-center p-0`}
+      style={{ minWidth: 44, minHeight: 44 }}
       aria-label={`Play ${reading}`}
       onClick={play}
     >

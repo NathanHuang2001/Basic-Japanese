@@ -11,8 +11,17 @@ import { Script, SCRIPT_INFO, SCRIPT_OPTIONS, SCRIPTS } from "@/lib/scripts";
 // Same pink-to-orange gradient as "Dojo" in the navbar
 const ACCENT = "linear-gradient(90deg, #d6336c, #f76707)";
 
-const HEADER_WIDTH = 56; // px, the column with the consonants
-const CELL_GAP = 12; // px between the cards
+// Sizes that shrink on phones so the kana can stay big enough to read. On a 375px wide iPhone the cards
+// are about 57px wide instead of 37px. The table reads the two variables.
+const CHART_STYLES = `
+.chart-table { --header: 56px; --gap: 12px; }
+.chart-card { padding: 8px; border-radius: 16px; }
+.chart-pill { padding: 0.25rem 1rem; font-size: 0.8rem; letter-spacing: 0.15em; }
+@media (max-width: 575.98px) {
+  .chart-table { --header: 40px; --gap: 6px; }
+  .chart-card { padding: 4px; border-radius: 12px; }
+  .chart-pill { padding: 0.25rem 0.5rem; font-size: 0.7rem; letter-spacing: 0.08em; }
+}`;
 
 // The chart of one script. Rendered for both scripts at once so switching is instant.
 function ChartTables({ chart, romanji, script }: { chart: string[]; romanji: string[]; script: Script }) {
@@ -38,16 +47,16 @@ function ChartTables({ chart, romanji, script }: { chart: string[]; romanji: str
           </div>
           {/* Every character sits on its own soft card. The table keeps rows, columns and headers readable by screen readers. */}
           <table
-            className="text-center align-middle mx-auto mb-0"
+            className="chart-table text-center align-middle mx-auto mb-0"
             style={{
               tableLayout: "fixed",
               borderCollapse: "separate",
-              borderSpacing: CELL_GAP,
-              width: `calc(${HEADER_WIDTH}px + (100% - ${HEADER_WIDTH}px) * ${table.rowLabels.length} / ${maxColumns})`,
+              borderSpacing: "var(--gap)",
+              width: `calc(var(--header) + (100% - var(--header)) * ${table.rowLabels.length} / ${maxColumns})`,
             }}
           >
             <colgroup>
-              <col style={{ width: HEADER_WIDTH }} />
+              <col style={{ width: "var(--header)" }} />
             </colgroup>
             <thead>
               <tr>
@@ -55,8 +64,8 @@ function ChartTables({ chart, romanji, script }: { chart: string[]; romanji: str
                 {table.rowLabels.map((vowel) => (
                   <th key={vowel} scope="col" className="p-0">
                     <span
-                      className="d-inline-block rounded-pill px-3 py-1 text-white fw-bold text-uppercase"
-                      style={{ background: ACCENT, fontSize: "0.8rem", letterSpacing: "0.15em" }}
+                      className="chart-pill d-inline-block rounded-pill text-white fw-bold text-uppercase"
+                      style={{ background: ACCENT }}
                     >
                       {vowel}
                     </span>
@@ -70,8 +79,8 @@ function ChartTables({ chart, romanji, script }: { chart: string[]; romanji: str
                   <th scope="row" className="p-0">
                     {consonant && (
                       <span
-                        className="d-inline-block rounded-pill px-3 py-1 bg-white shadow-sm fw-bold text-uppercase"
-                        style={{ color: "#d6336c", fontSize: "0.8rem", letterSpacing: "0.15em" }}
+                        className="chart-pill d-inline-block rounded-pill bg-white shadow-sm fw-bold text-uppercase"
+                        style={{ color: "#d6336c" }}
                       >
                         {consonant}
                       </span>
@@ -83,8 +92,8 @@ function ChartTables({ chart, romanji, script }: { chart: string[]; romanji: str
                     return character ? (
                       <td
                         key={vowel}
-                        className="bg-white shadow-sm p-2 transition-transform hover:-translate-y-0.5"
-                        style={{ borderRadius: 16, boxShadow: "0 2px 10px rgba(214, 51, 108, 0.15)" }}
+                        className="chart-card bg-white shadow-sm transition-transform hover:-translate-y-0.5"
+                        style={{ boxShadow: "0 2px 10px rgba(214, 51, 108, 0.15)" }}
                       >
                         <div className="rounded-3 overflow-hidden">
                           <CharacterImage character={character} script={script} size="100%" />
@@ -103,7 +112,8 @@ function ChartTables({ chart, romanji, script }: { chart: string[]; romanji: str
                       <td
                         key={vowel}
                         aria-hidden="true"
-                        style={{ borderRadius: 16, border: "1px dashed rgba(214, 51, 108, 0.2)" }}
+                        className="chart-card"
+                        style={{ border: "1px dashed rgba(214, 51, 108, 0.2)" }}
                       />
                     );
                   })}
@@ -128,6 +138,7 @@ export default function Chart() {
 
   return (
     <div>
+      <style>{CHART_STYLES}</style>
       <PageContainer>
         <SegmentedSwitch
           name="script"

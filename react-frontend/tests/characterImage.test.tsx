@@ -37,4 +37,15 @@ describe('CharacterImage', () => {
     expect(img.getAttribute('src')).toBe('/kanji-example.png');
     expect(img.getAttribute('alt')).toBe('漢字');
   });
+
+  it('sizes its box by its aspect ratio only, so Safari cannot stretch it to the image height', () => {
+    const { container } = render(<CharacterImage character="あ" size="100%" />);
+    const box = container.firstChild as HTMLElement;
+    expect(box.style.position).toBe('relative');
+    expect(box.style.aspectRatio).toBe('1 / 1');
+    const img = screen.getByRole('img');
+    expect(img.style.position).toBe('absolute');
+    expect(img.style.width).toBe('100%');
+    expect(img.style.height).toBe('100%');
+  });
 });

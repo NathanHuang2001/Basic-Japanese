@@ -6,7 +6,7 @@ import { Container } from "react-bootstrap";
 const PageContainer: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
     <Container
-      className="d-flex align-items-center justify-content-center flex-column rounded-4 my-4 p-4"
+      className="d-flex align-items-center justify-content-center flex-column rounded-4 my-4 p-2 p-sm-4"
       style={{
         background: "rgba(255, 255, 255, 0.75)",
         backdropFilter: "blur(12px)",
